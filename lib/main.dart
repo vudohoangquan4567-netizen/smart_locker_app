@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 import 'dart:math';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -17,16 +18,28 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   try {
-    await Firebase.initializeApp(
-      options: DefaultFirebaseOptions.currentPlatform,
-    );
+    if (!kIsWeb && Platform.isIOS) {
+      await Firebase.initializeApp(
+        options: const FirebaseOptions(
+          apiKey: 'AIzaSyBK-BmSNPW8hvhiELohPsxmQrrb92jPHjk',
+          appId: '1:419280030183:ios:ec4c19984b11233c9e9542',
+          messagingSenderId: '419280030183',
+          projectId: 'tuthongminh-4c35f',
+          storageBucket: 'tuthongminh-4c35f.firebasestorage.app',
+          iosBundleId: 'com.example.smartLockerApp',
+        ),
+      );
+    } else {
+      await Firebase.initializeApp(
+        options: DefaultFirebaseOptions.currentPlatform,
+      );
+    }
   } catch (_) {}
 
   await SystemState.initFromStorage();
 
   runApp(const SmartLockerRootApp());
 }
-
 // =========================================================================
 // 1. MÔ HÌNH DỮ LIỆU (MODELS)
 // =========================================================================
