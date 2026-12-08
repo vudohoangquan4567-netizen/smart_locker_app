@@ -45,6 +45,117 @@ Future<void> main() async {
 }
 
 // =========================================================================
+// 0. LOGO THƯƠNG HIỆU SMARTLOCKER (DÙNG CHUNG CHO APP, LOGIN & TEM IN QR)
+// =========================================================================
+class SmartLockerLogo extends StatelessWidget {
+  final double size;
+  final bool showText;
+  final bool lightText;
+
+  const SmartLockerLogo({
+    super.key,
+    this.size = 44,
+    this.showText = false,
+    this.lightText = true,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final badge = Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            Color(0xFF0EA5E9),
+            Color(0xFF0284C7),
+            Color(0xFF1E3A8A),
+          ],
+        ),
+        borderRadius: BorderRadius.circular(size * 0.28),
+        boxShadow: [
+          BoxShadow(
+            color: const Color(0xFF0EA5E9).withValues(alpha: 0.35),
+            blurRadius: size * 0.25,
+            offset: Offset(0, size * 0.08),
+          ),
+        ],
+        border: Border.all(
+          color: const Color(0xFF7DD3FC).withValues(alpha: 0.55),
+          width: 1.2,
+        ),
+      ),
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          Icon(
+            Icons.shield_outlined,
+            size: size * 0.72,
+            color: Colors.white.withValues(alpha: 0.22),
+          ),
+          Icon(
+            Icons.lock_rounded,
+            size: size * 0.46,
+            color: Colors.white,
+          ),
+          Positioned(
+            top: size * 0.17,
+            right: size * 0.17,
+            child: Container(
+              width: size * 0.17,
+              height: size * 0.17,
+              decoration: BoxDecoration(
+                color: const Color(0xFF34D399),
+                shape: BoxShape.circle,
+                border: Border.all(color: const Color(0xFF0F172A), width: 1.2),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+
+    if (!showText) return badge;
+
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        badge,
+        SizedBox(width: size * 0.26),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              'SmartLocker',
+              style: TextStyle(
+                fontSize: size * 0.44,
+                fontWeight: FontWeight.w800,
+                letterSpacing: 0.3,
+                color: lightText ? Colors.white : const Color(0xFF0F172A),
+              ),
+            ),
+            Text(
+              'LOCAL SLCP SECURITY',
+              style: TextStyle(
+                fontSize: size * 0.21,
+                fontWeight: FontWeight.w700,
+                letterSpacing: 1.1,
+                color: lightText
+                    ? const Color(0xFF38BDF8)
+                    : const Color(0xFF0284C7),
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+// =========================================================================
 // 1. MÔ HÌNH DỮ LIỆU (MODELS) & CẤU HÌNH KỸ THUẬT ESP32
 // =========================================================================
 class UserRoleType {
@@ -94,7 +205,7 @@ class LockerUnit {
   String name;
   String location;
   String ipAddress;
-  String wifiSsid; // Tên mạng Wi-Fi cục bộ của tủ (VD: SmartLocker_BOX_YTE_01)
+  String wifiSsid; // Tên mạng Wi-Fi cục bộ của tủ (VD: SmartLocker_BOX_01)
   String wifiPassword; // Mật khẩu Wi-Fi cục bộ của tủ
   bool isEnabled;
   String lastSensorState; // ENGAGED (0) | RELEASED (1)
@@ -1053,10 +1164,10 @@ class _SmartLockerRootAppState extends State<SmartLockerRootApp>
       debugShowCheckedModeBanner: false,
       title: _isWindowsDesktop
           ? 'SmartLocker Manager (Windows)'
-          : 'SL App (Smartphone)',
+          : 'SmartLocker • SL App',
       theme: ThemeData(
         useMaterial3: true,
-        colorSchemeSeed: const Color(0xFF0F172A),
+        colorSchemeSeed: const Color(0xFF0284C7),
         scaffoldBackgroundColor: const Color(0xFFF1F5F9),
       ),
       home: homeScreen,
@@ -1206,160 +1317,168 @@ class _UnifiedLoginScreenState extends State<UnifiedLoginScreen> {
     final hasNoUsersYet = SystemState.users.isEmpty;
 
     return Scaffold(
-      backgroundColor: const Color(0xFF0F172A),
-      body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 440),
-              child: Card(
-                elevation: 6,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.all(28),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.all(14),
-                        decoration: BoxDecoration(
-                          color: const Color(0xFF0284C7).withValues(alpha: 0.12),
-                          shape: BoxShape.circle,
+      body: Container(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              Color(0xFF0F172A),
+              Color(0xFF1E293B),
+              Color(0xFF0C4A6E),
+            ],
+          ),
+        ),
+        child: SafeArea(
+          child: Center(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(24),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 430),
+                child: Card(
+                  elevation: 12,
+                  shadowColor: Colors.black45,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(24),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(28),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const SmartLockerLogo(size: 64),
+                        const SizedBox(height: 16),
+                        Text(
+                          isWin ? 'SmartLocker Manager' : 'SmartLocker SL App',
+                          style: const TextStyle(
+                            fontSize: 23,
+                            fontWeight: FontWeight.w800,
+                            color: Color(0xFF0F172A),
+                          ),
                         ),
-                        child: Icon(
+                        const SizedBox(height: 6),
+                        Text(
                           isWin
-                              ? Icons.admin_panel_settings_rounded
-                              : Icons.lock_person_rounded,
-                          size: 42,
-                          color: const Color(0xFF0284C7),
-                        ),
-                      ),
-                      const SizedBox(height: 14),
-                      Text(
-                        isWin ? 'SmartLocker Manager' : 'Đăng nhập SL App',
-                        style: const TextStyle(
-                          fontSize: 22,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      const SizedBox(height: 6),
-                      Text(
-                        isWin
-                            ? 'Đăng nhập bằng tài khoản Kỹ thuật hoặc Quản trị được cấp'
-                            : 'Sử dụng tài khoản được cấp để mở khóa tủ SmartLocker',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontSize: 13,
-                          color: Colors.grey.shade600,
-                        ),
-                      ),
-                      const SizedBox(height: 22),
-                      TextField(
-                        controller: _userCtrl,
-                        textInputAction: TextInputAction.next,
-                        decoration: InputDecoration(
-                          labelText: 'Tên đăng nhập',
-                          prefixIcon: const Icon(Icons.account_circle_outlined),
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(12),
+                              ? 'Cổng quản trị thiết bị & phân quyền mở tủ'
+                              : 'Mở khóa tủ an toàn qua kết nối Wi-Fi nội bộ',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontSize: 13,
+                            color: Colors.grey.shade600,
                           ),
                         ),
-                      ),
-                      const SizedBox(height: 14),
-                      TextField(
-                        controller: _passCtrl,
-                        obscureText: _obscurePass,
-                        onSubmitted: (_) => _handleLogin(),
-                        decoration: InputDecoration(
-                          labelText: 'Mật khẩu',
-                          prefixIcon: const Icon(Icons.key_rounded),
-                          suffixIcon: IconButton(
-                            icon: Icon(
-                              _obscurePass
-                                  ? Icons.visibility_off_rounded
-                                  : Icons.visibility_rounded,
+                        const SizedBox(height: 24),
+                        TextField(
+                          controller: _userCtrl,
+                          textInputAction: TextInputAction.next,
+                          decoration: InputDecoration(
+                            labelText: 'Tên đăng nhập',
+                            prefixIcon:
+                                const Icon(Icons.account_circle_outlined),
+                            filled: true,
+                            fillColor: const Color(0xFFF8FAFC),
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(14),
                             ),
-                            onPressed: () =>
-                                setState(() => _obscurePass = !_obscurePass),
-                          ),
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(12),
                           ),
                         ),
-                      ),
-                      if (_errorMessage != null) ...[
-                        const SizedBox(height: 12),
-                        Container(
-                          padding: const EdgeInsets.all(10),
-                          decoration: BoxDecoration(
-                            color: const Color(0xFFFEF2F2),
-                            borderRadius: BorderRadius.circular(10),
-                            border: Border.all(color: const Color(0xFFFCA5A5)),
+                        const SizedBox(height: 14),
+                        TextField(
+                          controller: _passCtrl,
+                          obscureText: _obscurePass,
+                          onSubmitted: (_) => _handleLogin(),
+                          decoration: InputDecoration(
+                            labelText: 'Mật khẩu',
+                            prefixIcon: const Icon(Icons.key_rounded),
+                            filled: true,
+                            fillColor: const Color(0xFFF8FAFC),
+                            suffixIcon: IconButton(
+                              icon: Icon(
+                                _obscurePass
+                                    ? Icons.visibility_off_rounded
+                                    : Icons.visibility_rounded,
+                              ),
+                              onPressed: () =>
+                                  setState(() => _obscurePass = !_obscurePass),
+                            ),
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(14),
+                            ),
                           ),
-                          child: Row(
-                            children: [
-                              const Icon(Icons.error_outline_rounded,
-                                  color: Color(0xFFDC2626), size: 20),
-                              const SizedBox(width: 8),
-                              Expanded(
-                                child: Text(
-                                  _errorMessage!,
-                                  style: const TextStyle(
-                                    color: Color(0xFF991B1B),
-                                    fontSize: 12.5,
+                        ),
+                        if (_errorMessage != null) ...[
+                          const SizedBox(height: 14),
+                          Container(
+                            padding: const EdgeInsets.all(11),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFFEF2F2),
+                              borderRadius: BorderRadius.circular(12),
+                              border:
+                                  Border.all(color: const Color(0xFFFCA5A5)),
+                            ),
+                            child: Row(
+                              children: [
+                                const Icon(Icons.error_outline_rounded,
+                                    color: Color(0xFFDC2626), size: 20),
+                                const SizedBox(width: 8),
+                                Expanded(
+                                  child: Text(
+                                    _errorMessage!,
+                                    style: const TextStyle(
+                                      color: Color(0xFF991B1B),
+                                      fontSize: 12.5,
+                                    ),
                                   ),
                                 ),
+                              ],
+                            ),
+                          ),
+                        ],
+                        const SizedBox(height: 22),
+                        SizedBox(
+                          width: double.infinity,
+                          height: 52,
+                          child: FilledButton.icon(
+                            style: FilledButton.styleFrom(
+                              backgroundColor: const Color(0xFF0284C7),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(14),
                               ),
-                            ],
-                          ),
-                        ),
-                      ],
-                      const SizedBox(height: 20),
-                      SizedBox(
-                        width: double.infinity,
-                        height: 50,
-                        child: FilledButton.icon(
-                          style: FilledButton.styleFrom(
-                            backgroundColor: const Color(0xFF0284C7),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12),
                             ),
-                          ),
-                          onPressed: _isLoading ? null : _handleLogin,
-                          icon: _isLoading
-                              ? const SizedBox(
-                                  width: 20,
-                                  height: 20,
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 2.5,
-                                    color: Colors.white,
-                                  ),
-                                )
-                              : const Icon(Icons.login_rounded),
-                          label: Text(
-                            _isLoading ? 'ĐANG XÁC THỰC...' : 'ĐĂNG NHẬP',
-                            style: const TextStyle(
-                              fontSize: 15,
-                              fontWeight: FontWeight.bold,
+                            onPressed: _isLoading ? null : _handleLogin,
+                            icon: _isLoading
+                                ? const SizedBox(
+                                    width: 20,
+                                    height: 20,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2.5,
+                                      color: Colors.white,
+                                    ),
+                                  )
+                                : const Icon(Icons.login_rounded),
+                            label: Text(
+                              _isLoading ? 'ĐANG XÁC THỰC...' : 'ĐĂNG NHẬP',
+                              style: const TextStyle(
+                                fontSize: 15,
+                                fontWeight: FontWeight.bold,
+                                letterSpacing: 0.5,
+                              ),
                             ),
                           ),
                         ),
-                      ),
-                      if (isWin && hasNoUsersYet) ...[
-                        const SizedBox(height: 14),
-                        TextButton.icon(
-                          onPressed: _showFirstTimeAdminSetupDialog,
-                          icon: const Icon(Icons.person_add_alt_1_rounded,
-                              size: 18),
-                          label: const Text(
-                            'Khởi tạo tài khoản quản trị lần đầu',
+                        if (isWin && hasNoUsersYet) ...[
+                          const SizedBox(height: 14),
+                          TextButton.icon(
+                            onPressed: _showFirstTimeAdminSetupDialog,
+                            icon: const Icon(Icons.person_add_alt_1_rounded,
+                                size: 18),
+                            label: const Text(
+                              'Khởi tạo tài khoản quản trị lần đầu',
+                            ),
                           ),
-                        ),
+                        ],
                       ],
-                    ],
+                    ),
                   ),
                 ),
               ),
@@ -1419,7 +1538,7 @@ class _QrScannerPageState extends State<QrScannerPage> {
       appBar: AppBar(
         backgroundColor: const Color(0xFF0F172A),
         foregroundColor: Colors.white,
-        title: const Text('Quét mã QR trên tủ SmartLocker'),
+        title: const Text('Quét mã QR trên tủ'),
         actions: [
           IconButton(
             tooltip: 'Bật/Tắt đèn Flash',
@@ -1472,7 +1591,7 @@ class _QrScannerPageState extends State<QrScannerPage> {
               height: 250,
               decoration: BoxDecoration(
                 border: Border.all(color: const Color(0xFF38BDF8), width: 3),
-                borderRadius: BorderRadius.circular(20),
+                borderRadius: BorderRadius.circular(22),
               ),
             ),
           ),
@@ -1484,10 +1603,10 @@ class _QrScannerPageState extends State<QrScannerPage> {
               padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
               decoration: BoxDecoration(
                 color: Colors.black87,
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(14),
               ),
               child: const Text(
-                'Đưa khung hình vào tem mã QR dán trên cửa tủ để định danh Locker',
+                'Đưa khung hình vào tem mã QR dán trên cửa tủ SmartLocker',
                 textAlign: TextAlign.center,
                 style: TextStyle(color: Colors.white, fontSize: 13.5),
               ),
@@ -1500,7 +1619,7 @@ class _QrScannerPageState extends State<QrScannerPage> {
 }
 
 // =========================================================================
-// 7. SL APP (IDENTIFY → AUTHORIZE → CONTROL LOCAL → EVIDENCE)
+// 7. SL APP (GIAO DIỆN TINH GỌN, ĐẸP MẮT CHO NGƯỜI DÙNG & ADMIN)
 // =========================================================================
 enum LayerStepStatus { idle, running, passed, failed }
 
@@ -1584,7 +1703,7 @@ class _SlAppUserScreenState extends State<SlAppUserScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
               content:
-                  Text('Đã định danh Target: ${picked.id} (${picked.wifiSsid})')),
+                  Text('Đã chọn tủ: ${picked.id} (${picked.wifiSsid})')),
         );
       }
       return;
@@ -1603,7 +1722,7 @@ class _SlAppUserScreenState extends State<SlAppUserScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(matched != null
-              ? 'Đã định danh Target: ${matched.id} • Kết nối Wi-Fi: ${matched.wifiSsid}'
+              ? 'Đã nhận diện tủ: ${matched.id} (${matched.wifiSsid})'
               : 'Đã quét mã: $scannedCode'),
         ),
       );
@@ -1620,12 +1739,12 @@ class _SlAppUserScreenState extends State<SlAppUserScreen> {
 
     String msg;
     if (pendingBefore == 0) {
-      msg = 'Tất cả bằng chứng & lịch sử đã đồng bộ lên SmartLocker Manager!';
+      msg = 'Tất cả lịch sử đóng/mở tủ đã đồng bộ lên hệ thống!';
     } else if (count > 0) {
-      msg = 'Đã đẩy $count/$pendingBefore bản ghi bằng chứng lên Manager!';
+      msg = 'Đã đồng bộ $count/$pendingBefore lượt mở tủ lên Cloud!';
     } else {
       msg =
-          'Chưa đẩy được $pendingBefore bản ghi chờ (chuyển sang mạng có Internet để đồng bộ).';
+          'Chưa đồng bộ được $pendingBefore bản ghi (kết nối Internet để đồng bộ).';
     }
 
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
@@ -1679,7 +1798,7 @@ class _SlAppUserScreenState extends State<SlAppUserScreen> {
             'Đang kiểm tra kênh Wi-Fi cục bộ (${locker.wifiSsid} • ${locker.ipAddress})...';
     });
 
-    await Future.delayed(const Duration(milliseconds: 180));
+    await Future.delayed(const Duration(milliseconds: 150));
     if (!mounted) return;
 
     setState(() {
@@ -1691,7 +1810,7 @@ class _SlAppUserScreenState extends State<SlAppUserScreen> {
           'Đang xác thực quyền mở tủ ${locker.id} của ${user.fullName}...';
     });
 
-    await Future.delayed(const Duration(milliseconds: 180));
+    await Future.delayed(const Duration(milliseconds: 150));
     if (!mounted) return;
 
     if (!locker.isEnabled || !user.hasAccess || !user.canOpenLocker(locker.id)) {
@@ -1893,27 +2012,40 @@ class _SlAppUserScreenState extends State<SlAppUserScreen> {
       appBar: AppBar(
         backgroundColor: const Color(0xFF0F172A),
         foregroundColor: Colors.white,
+        elevation: 0,
+        titleSpacing: 14,
         title: Row(
           children: [
-            const Icon(Icons.lock_open_rounded, color: Color(0xFF38BDF8)),
-            const SizedBox(width: 8),
-            Text(widget.isWindowsPreview
-                ? 'SVL • Virtual SL App Client'
-                : 'SL App • Mở Khóa Tại Chỗ'),
+            const SmartLockerLogo(size: 34),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                widget.isWindowsPreview
+                    ? 'SVL • Virtual SL App'
+                    : 'SmartLocker',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  fontWeight: FontWeight.w800,
+                  fontSize: 18,
+                  letterSpacing: 0.3,
+                ),
+              ),
+            ),
           ],
         ),
         actions: [
           if (widget.isWindowsPreview)
             Padding(
-              padding: const EdgeInsets.only(right: 8),
+              padding: const EdgeInsets.only(right: 6),
               child: FilledButton.tonalIcon(
                 onPressed: () => SystemState.toggleWindowsPreviewMobile(false),
-                icon: const Icon(Icons.desktop_windows_rounded, size: 18),
-                label: const Text('Quay lại Manager'),
+                icon: const Icon(Icons.desktop_windows_rounded, size: 17),
+                label: const Text('Manager'),
               ),
             ),
           IconButton(
-            tooltip: 'Đồng bộ bằng chứng về Windows Manager',
+            tooltip: 'Đồng bộ dữ liệu lên Cloud',
             onPressed: _isSyncing ? null : _syncToManagerCloud,
             icon: Badge(
               isLabelVisible: pendingCount > 0,
@@ -1929,7 +2061,7 @@ class _SlAppUserScreenState extends State<SlAppUserScreen> {
             ),
           ),
           IconButton(
-            tooltip: 'Đăng xuất tài khoản',
+            tooltip: 'Đăng xuất',
             onPressed: () => SystemState.logout(),
             icon: const Icon(Icons.logout_rounded),
           ),
@@ -1937,197 +2069,251 @@ class _SlAppUserScreenState extends State<SlAppUserScreen> {
       ),
       body: Center(
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 680),
+          constraints: const BoxConstraints(maxWidth: 640),
           child: ListView(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(14),
             children: [
-              _buildLiveHardwareBanner(hw),
-              const SizedBox(height: 14),
+              // 1. Thanh trạng thái Wi-Fi & Chốt DOSON rút gọn 1 dòng
+              _buildCompactHardwareBanner(hw),
+              const SizedBox(height: 12),
+
+              // 2. Cảnh báo kẹt chốt / quá giờ đóng cửa (chỉ hiện khi có sự cố thật)
               if (hw.isOnline && (hw.isStuck || hw.isTimeout)) ...[
                 Container(
-                  padding: const EdgeInsets.all(14),
+                  padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
                     color: const Color(0xFFFEF2F2),
                     border:
-                        Border.all(color: const Color(0xFFEF4444), width: 1.5),
+                        Border.all(color: const Color(0xFFEF4444), width: 1.4),
                     borderRadius: BorderRadius.circular(14),
                   ),
                   child: Row(
                     children: [
                       const Icon(Icons.warning_amber_rounded,
-                          color: Color(0xFFDC2626), size: 28),
-                      const SizedBox(width: 12),
+                          color: Color(0xFFDC2626), size: 26),
+                      const SizedBox(width: 10),
                       Expanded(
                         child: Text(
                           hw.isStuck
-                              ? 'CẢNH BÁO KẸT KHÓA: Đã cấp xung Relay nhưng chốt DOSON vẫn ở trạng thái 0 (ENGAGED)!'
-                              : 'CẢNH BÁO QUÁ GIỜ / HỞ CHỐT: Chốt DOSON vẫn ở trạng thái 1 (RELEASED)!',
+                              ? 'CẢNH BÁO KẸT CHỐT: Đã cấp xung mở nhưng chốt DOSON chưa nhả!'
+                              : 'CẢNH BÁO CỬA MỞ QUÁ GIỜ: Vui lòng đóng chặt cửa tủ!',
                           style: const TextStyle(
                             color: Color(0xFF991B1B),
                             fontWeight: FontWeight.bold,
+                            fontSize: 13,
                           ),
                         ),
                       ),
                     ],
                   ),
                 ),
-                const SizedBox(height: 14),
+                const SizedBox(height: 12),
               ],
-              Card(
-                elevation: 0,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16),
-                  side: BorderSide(color: Colors.blueGrey.shade200),
+
+              // 3. Thẻ thông tin người dùng & Thao tác quét QR / Mở khóa
+              Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(18),
+                  border: Border.all(color: Colors.blueGrey.shade100),
+                  boxShadow: [
+                    BoxShadow(
+                      color: const Color(0xFF0F172A).withValues(alpha: 0.04),
+                      blurRadius: 12,
+                      offset: const Offset(0, 4),
+                    ),
+                  ],
                 ),
-                child: Padding(
-                  padding: const EdgeInsets.all(18),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Text(
-                        '1. Định danh Target (Quét QR / Nhập ID) & Quyền sử dụng',
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Thẻ nhân sự
+                    Container(
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        gradient: const LinearGradient(
+                          colors: [Color(0xFFF8FAFC), Color(0xFFF0F9FF)],
                         ),
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(color: const Color(0xFFBAE6FD)),
                       ),
-                      const SizedBox(height: 12),
-                      Container(
-                        padding: const EdgeInsets.all(12),
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFF8FAFC),
-                          borderRadius: BorderRadius.circular(12),
-                          border: Border.all(color: Colors.blueGrey.shade200),
-                        ),
-                        child: Row(
-                          children: [
-                            CircleAvatar(
-                              backgroundColor: user.hasAccess
-                                  ? Colors.green.shade100
-                                  : Colors.red.shade100,
-                              child: Icon(
-                                Icons.person_rounded,
-                                color:
-                                    user.hasAccess ? Colors.green : Colors.red,
-                              ),
-                            ),
-                            const SizedBox(width: 12),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    user.fullName,
-                                    style: const TextStyle(
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: 15,
-                                    ),
-                                  ),
-                                  Text(
-                                    '@${user.username} • ${user.role}\nPhạm vi tủ: $allowedSummary',
-                                    style: TextStyle(
-                                      fontSize: 12.5,
-                                      color: Colors.grey.shade700,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            Container(
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal: 10, vertical: 4),
-                              decoration: BoxDecoration(
-                                color: user.hasAccess
-                                    ? const Color(0xFFDCFCE7)
-                                    : const Color(0xFFFEE2E2),
-                                borderRadius: BorderRadius.circular(20),
-                              ),
-                              child: Text(
-                                user.hasAccess
-                                    ? 'Đang cấp quyền'
-                                    : 'Bị khóa quyền',
-                                style: TextStyle(
-                                  fontSize: 11.5,
-                                  fontWeight: FontWeight.bold,
-                                  color: user.hasAccess
-                                      ? const Color(0xFF15803D)
-                                      : const Color(0xFFB91C1C),
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(height: 14),
-                      Row(
+                      child: Row(
                         children: [
-                          Expanded(
-                            child: TextField(
-                              controller: _qrController,
-                              textCapitalization: TextCapitalization.characters,
-                              onChanged: (val) {
-                                final m = SystemState.findLockerByCodeOrId(val);
-                                SystemState.setActiveTargetLocker(m?.id);
-                                setState(() {});
-                              },
-                              decoration: InputDecoration(
-                                labelText: 'Mã QR (SLQR-...) hoặc ID tủ',
-                                hintText: 'Quét QR trên tủ hoặc nhập BOX-YTE-01',
-                                prefixIcon:
-                                    const Icon(Icons.inventory_2_rounded),
-                                border: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(12),
-                                ),
+                          CircleAvatar(
+                            radius: 21,
+                            backgroundColor: user.hasAccess
+                                ? const Color(0xFF0284C7)
+                                : Colors.red.shade400,
+                            child: Text(
+                              user.fullName.isNotEmpty
+                                  ? user.fullName[0].toUpperCase()
+                                  : 'U',
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontWeight: FontWeight.bold,
+                                fontSize: 17,
                               ),
                             ),
                           ),
-                          const SizedBox(width: 10),
-                          SizedBox(
-                            height: 56,
-                            child: FilledButton.tonalIcon(
-                              style: FilledButton.styleFrom(
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(12),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  user.fullName,
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 15,
+                                    color: Color(0xFF0F172A),
+                                  ),
                                 ),
+                                const SizedBox(height: 2),
+                                Text(
+                                  'Tủ được cấp quyền: $allowedSummary',
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    fontSize: 12.5,
+                                    color: Colors.blueGrey.shade700,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 9, vertical: 4),
+                            decoration: BoxDecoration(
+                              color: user.hasAccess
+                                  ? const Color(0xFFDCFCE7)
+                                  : const Color(0xFFFEE2E2),
+                              borderRadius: BorderRadius.circular(20),
+                            ),
+                            child: Text(
+                              user.hasAccess ? 'Hợp lệ' : 'Bị khóa',
+                              style: TextStyle(
+                                fontSize: 11.5,
+                                fontWeight: FontWeight.bold,
+                                color: user.hasAccess
+                                    ? const Color(0xFF15803D)
+                                    : const Color(0xFFB91C1C),
                               ),
-                              onPressed: _openQrScanner,
-                              icon: const Icon(Icons.qr_code_scanner_rounded),
-                              label: Text(widget.isWindowsPreview
-                                  ? 'Chọn QR'
-                                  : 'Quét QR'),
                             ),
                           ),
                         ],
                       ),
-                      if (matchedPreview != null) ...[
-                        const SizedBox(height: 8),
-                        Row(
+                    ),
+                    const SizedBox(height: 16),
+
+                    // Ô nhập mã QR / ID tủ + Nút Quét QR
+                    Row(
+                      children: [
+                        Expanded(
+                          child: TextField(
+                            controller: _qrController,
+                            textCapitalization: TextCapitalization.characters,
+                            onChanged: (val) {
+                              final m = SystemState.findLockerByCodeOrId(val);
+                              SystemState.setActiveTargetLocker(m?.id);
+                              setState(() {});
+                            },
+                            decoration: InputDecoration(
+                              labelText: 'Mã QR hoặc ID tủ',
+                              hintText: 'VD: BOX-YTE-01',
+                              prefixIcon:
+                                  const Icon(Icons.inventory_2_rounded),
+                              filled: true,
+                              fillColor: const Color(0xFFF8FAFC),
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(14),
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        SizedBox(
+                          height: 56,
+                          child: FilledButton.tonalIcon(
+                            style: FilledButton.styleFrom(
+                              backgroundColor: const Color(0xFFE0F2FE),
+                              foregroundColor: const Color(0xFF0369A1),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(14),
+                              ),
+                            ),
+                            onPressed: _openQrScanner,
+                            icon: const Icon(Icons.qr_code_scanner_rounded),
+                            label: Text(
+                              widget.isWindowsPreview ? 'Chọn QR' : 'Quét QR',
+                              style:
+                                  const TextStyle(fontWeight: FontWeight.bold),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+
+                    // Hiển thị thông tin tủ đã nhận diện
+                    if (matchedPreview != null) ...[
+                      const SizedBox(height: 10),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 7),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFF0F9FF),
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: Row(
                           children: [
-                            const Icon(Icons.check_circle_outline_rounded,
-                                size: 16, color: Color(0xFF0284C7)),
-                            const SizedBox(width: 6),
+                            const Icon(Icons.check_circle_rounded,
+                                size: 17, color: Color(0xFF0284C7)),
+                            const SizedBox(width: 7),
                             Expanded(
                               child: Text(
-                                'Target: ${matchedPreview.id} • ${matchedPreview.name} (Wi-Fi: ${matchedPreview.wifiSsid})',
+                                '${matchedPreview.id} • ${matchedPreview.name} (Wi-Fi: ${matchedPreview.wifiSsid})',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
                                 style: const TextStyle(
                                   fontSize: 12.5,
                                   fontWeight: FontWeight.w600,
-                                  color: Color(0xFF0284C7),
+                                  color: Color(0xFF0369A1),
                                 ),
                               ),
                             ),
                           ],
                         ),
-                      ],
-                      const SizedBox(height: 18),
-                      SizedBox(
-                        width: double.infinity,
-                        height: 52,
+                      ),
+                    ],
+
+                    const SizedBox(height: 16),
+
+                    // Nút hành động chính MỞ KHÓA TỦ
+                    SizedBox(
+                      width: double.infinity,
+                      height: 54,
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          gradient: const LinearGradient(
+                            colors: [Color(0xFF0284C7), Color(0xFF0369A1)],
+                          ),
+                          borderRadius: BorderRadius.circular(14),
+                          boxShadow: [
+                            BoxShadow(
+                              color: const Color(0xFF0284C7)
+                                  .withValues(alpha: 0.32),
+                              blurRadius: 10,
+                              offset: const Offset(0, 4),
+                            ),
+                          ],
+                        ),
                         child: FilledButton.icon(
                           style: FilledButton.styleFrom(
-                            backgroundColor: const Color(0xFF0284C7),
+                            backgroundColor: Colors.transparent,
+                            shadowColor: Colors.transparent,
                             shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12),
+                              borderRadius: BorderRadius.circular(14),
                             ),
                           ),
                           onPressed: _isExecuting ? null : _runOpenSequence,
@@ -2140,71 +2326,28 @@ class _SlAppUserScreenState extends State<SlAppUserScreen> {
                                     color: Colors.white,
                                   ),
                                 )
-                              : const Icon(Icons.bolt_rounded, size: 24),
+                              : const Icon(Icons.lock_open_rounded, size: 22),
                           label: Text(
                             _isExecuting
-                                ? 'ĐANG MỞ KHÓA CỤC BỘ...'
-                                : 'MỞ KHÓA TẠI CHỖ (LOCAL SLCP)',
+                                ? 'ĐANG GỬI LỆNH MỞ TỦ...'
+                                : 'MỞ KHÓA TỦ NGAY',
                             style: const TextStyle(
-                              fontSize: 15,
-                              fontWeight: FontWeight.bold,
+                              fontSize: 15.5,
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: 0.4,
                             ),
                           ),
                         ),
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ),
-              const SizedBox(height: 16),
-              Card(
-                elevation: 0,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16),
-                  side: BorderSide(color: Colors.blueGrey.shade200),
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.all(18),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Text(
-                        '2. Luồng thực thi 5 tầng & Thu nhận Evidence',
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      const SizedBox(height: 12),
-                      _buildStepTile(
-                        'Connection: Kênh kết nối Wi-Fi nội bộ',
-                        _trace.connectionDetail,
-                        _trace.connection,
-                      ),
-                      _buildStepTile(
-                        'Session: Khởi tạo phiên giao dịch SLCP',
-                        _trace.sessionDetail,
-                        _trace.session,
-                      ),
-                      _buildStepTile(
-                        'Authorization: Kiểm tra phân quyền tủ',
-                        _trace.authorizationDetail,
-                        _trace.authorization,
-                      ),
-                      _buildStepTile(
-                        'Physical Operation: Kích Relay DOSON & Cấu hình NVS',
-                        _trace.physicalOpDetail,
-                        _trace.physicalOp,
-                      ),
-                      _buildStepTile(
-                        'Evidence: Thu nhận trạng thái cảm biến & RTC DS1302',
-                        _trace.evidenceDetail,
-                        _trace.evidence,
-                      ),
-                    ],
-                  ),
-                ),
-              ),
+
+              const SizedBox(height: 12),
+
+              // 4. Thẻ kết quả thao tác tinh gọn (ẩn chi tiết kỹ thuật 5 tầng với nhân viên)
+              _buildCleanActionResultCard(user),
             ],
           ),
         ),
@@ -2212,17 +2355,17 @@ class _SlAppUserScreenState extends State<SlAppUserScreen> {
     );
   }
 
-  Widget _buildLiveHardwareBanner(HardwareLiveStatus hw) {
+  // Thanh trạng thái Wi-Fi & Chốt DOSON rút gọn 1 dòng duy nhất
+  Widget _buildCompactHardwareBanner(HardwareLiveStatus hw) {
     final isReleased = hw.isReleased;
     final activeLocker = SystemState.findLockerByCodeOrId(_qrController.text) ??
         (SystemState.lockers.isNotEmpty ? SystemState.lockers.first : null);
     final targetSsid = activeLocker?.wifiSsid ?? 'SmartLocker_BOX_01';
-    final targetIp = activeLocker?.ipAddress ?? '192.168.4.1';
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
       decoration: BoxDecoration(
-        color: hw.isOnline ? const Color(0xFFECFDF5) : const Color(0xFFF8FAFC),
+        color: hw.isOnline ? const Color(0xFFECFDF5) : Colors.white,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
           color: hw.isOnline
@@ -2230,50 +2373,44 @@ class _SlAppUserScreenState extends State<SlAppUserScreen> {
               : Colors.blueGrey.shade200,
         ),
       ),
-      child: Wrap(
-        spacing: 10,
-        runSpacing: 8,
-        alignment: WrapAlignment.spaceBetween,
-        crossAxisAlignment: WrapCrossAlignment.center,
+      child: Row(
         children: [
-          Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(
-                hw.isOnline
-                    ? Icons.wifi_tethering_rounded
-                    : Icons.wifi_off_rounded,
-                color: hw.isOnline ? const Color(0xFF059669) : Colors.grey,
-                size: 22,
-              ),
-              const SizedBox(width: 8),
-              Text(
-                hw.isOnline
-                    ? 'ESP32 Sẵn sàng ($targetSsid • $targetIp)'
-                    : 'Chưa kết nối Wi-Fi $targetSsid',
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 13.5,
-                  color: hw.isOnline
-                      ? const Color(0xFF065F46)
-                      : Colors.blueGrey.shade700,
-                ),
-              ),
-            ],
+          Icon(
+            hw.isOnline
+                ? Icons.wifi_tethering_rounded
+                : Icons.wifi_off_rounded,
+            color: hw.isOnline ? const Color(0xFF059669) : Colors.grey,
+            size: 19,
           ),
-          if (hw.isOnline)
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              hw.isOnline ? targetSsid : 'Chưa kết nối $targetSsid',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+                fontSize: 13.5,
+                color: hw.isOnline
+                    ? const Color(0xFF065F46)
+                    : Colors.blueGrey.shade700,
+              ),
+            ),
+          ),
+          if (hw.isOnline) ...[
+            const SizedBox(width: 8),
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+              padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
               decoration: BoxDecoration(
                 color: isReleased
                     ? const Color(0xFFFEF3C7)
                     : const Color(0xFFD1FAE5),
-                borderRadius: BorderRadius.circular(20),
+                borderRadius: BorderRadius.circular(12),
               ),
               child: Text(
-                'DOSON: ${hw.dosonSensorLabel}',
+                isReleased ? '1 • MỞ CHỐT' : '0 • ĐÃ KHÓA',
                 style: TextStyle(
-                  fontSize: 12,
+                  fontSize: 11.5,
                   fontWeight: FontWeight.bold,
                   color: isReleased
                       ? const Color(0xFFB45309)
@@ -2281,6 +2418,151 @@ class _SlAppUserScreenState extends State<SlAppUserScreen> {
                 ),
               ),
             ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  // Thẻ kết quả mở khóa gọn gàng cho người dùng + tùy chọn mở rộng cho Admin/Demo
+  Widget _buildCleanActionResultCard(AppUser user) {
+    final isSuccess = _trace.evidence == LayerStepStatus.passed &&
+        _trace.physicalOp == LayerStepStatus.passed;
+    final isDenied = _trace.authorization == LayerStepStatus.failed;
+    final isCommFailed =
+        !isDenied && _trace.physicalOp == LayerStepStatus.failed;
+
+    Color accentColor;
+    Color bgColor;
+    IconData statusIcon;
+    String headline;
+    String subtext;
+
+    if (_isExecuting) {
+      accentColor = const Color(0xFF0284C7);
+      bgColor = const Color(0xFFF0F9FF);
+      statusIcon = Icons.sync_rounded;
+      headline = 'Đang xử lý yêu cầu mở tủ...';
+      subtext = 'Vui lòng giữ kết nối Wi-Fi với tủ trong giây lát.';
+    } else if (isSuccess) {
+      accentColor = const Color(0xFF16A34A);
+      bgColor = const Color(0xFFF0FDF4);
+      statusIcon = Icons.check_circle_rounded;
+      headline = 'Đã mở khóa tủ thành công!';
+      subtext = _trace.evidenceDetail;
+    } else if (isDenied) {
+      accentColor = const Color(0xFFDC2626);
+      bgColor = const Color(0xFFFEF2F2);
+      statusIcon = Icons.block_rounded;
+      headline = 'Từ chối mở khóa tủ';
+      subtext = _trace.authorizationDetail;
+    } else if (isCommFailed) {
+      accentColor = const Color(0xFFD97706);
+      bgColor = const Color(0xFFFFFBEB);
+      statusIcon = Icons.wifi_find_rounded;
+      headline = 'Chưa nhận được phản hồi từ tủ';
+      subtext =
+          'Kiểm tra xem điện thoại đã kết nối đúng mạng Wi-Fi của tủ chưa.';
+    } else {
+      accentColor = Colors.blueGrey;
+      bgColor = Colors.white;
+      statusIcon = Icons.info_outline_rounded;
+      headline = 'Sẵn sàng thao tác';
+      subtext = 'Quét mã QR dán trên cửa tủ và bấm "Mở khóa tủ ngay".';
+    }
+
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: bgColor,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(
+          color: (_isExecuting || isSuccess || isDenied || isCommFailed)
+              ? accentColor.withValues(alpha: 0.4)
+              : Colors.blueGrey.shade100,
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(statusIcon, color: accentColor, size: 26),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      headline,
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 14.5,
+                        color: accentColor == Colors.blueGrey
+                            ? const Color(0xFF0F172A)
+                            : accentColor,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      subtext,
+                      style: TextStyle(
+                        fontSize: 12.5,
+                        color: Colors.blueGrey.shade700,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          // Chỉ hiển thị nút xem chi tiết kỹ thuật 5 tầng cho Admin / Kỹ thuật viên / Demo
+          if (user.isAnyAdmin || widget.isWindowsPreview) ...[
+            const Divider(height: 18),
+            Theme(
+              data:
+                  Theme.of(context).copyWith(dividerColor: Colors.transparent),
+              child: ExpansionTile(
+                tilePadding: EdgeInsets.zero,
+                dense: true,
+                title: const Text(
+                  'Chi tiết kỹ thuật 5 tầng SLCP (Admin / Demo)',
+                  style: TextStyle(
+                    fontSize: 12.5,
+                    fontWeight: FontWeight.w600,
+                    color: Color(0xFF334155),
+                  ),
+                ),
+                children: [
+                  _buildStepTile(
+                    'Connection: Kênh kết nối Wi-Fi nội bộ',
+                    _trace.connectionDetail,
+                    _trace.connection,
+                  ),
+                  _buildStepTile(
+                    'Session: Khởi tạo phiên giao dịch SLCP',
+                    _trace.sessionDetail,
+                    _trace.session,
+                  ),
+                  _buildStepTile(
+                    'Authorization: Kiểm tra phân quyền tủ',
+                    _trace.authorizationDetail,
+                    _trace.authorization,
+                  ),
+                  _buildStepTile(
+                    'Physical Operation: Kích Relay DOSON & NVS',
+                    _trace.physicalOpDetail,
+                    _trace.physicalOp,
+                  ),
+                  _buildStepTile(
+                    'Evidence: Cảm biến & RTC DS1302',
+                    _trace.evidenceDetail,
+                    _trace.evidence,
+                  ),
+                ],
+              ),
+            ),
+          ],
         ],
       ),
     );
@@ -2309,11 +2591,11 @@ class _SlAppUserScreenState extends State<SlAppUserScreen> {
     }
 
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 7),
+      padding: const EdgeInsets.symmetric(vertical: 6),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, color: color, size: 22),
+          Icon(icon, color: color, size: 20),
           const SizedBox(width: 10),
           Expanded(
             child: Column(
@@ -2323,7 +2605,7 @@ class _SlAppUserScreenState extends State<SlAppUserScreen> {
                   title,
                   style: TextStyle(
                     fontWeight: FontWeight.bold,
-                    fontSize: 13.5,
+                    fontSize: 13,
                     color: status == LayerStepStatus.idle
                         ? Colors.black54
                         : Colors.black87,
@@ -2332,7 +2614,7 @@ class _SlAppUserScreenState extends State<SlAppUserScreen> {
                 const SizedBox(height: 2),
                 Text(
                   subtitle,
-                  style: TextStyle(fontSize: 12.5, color: Colors.grey.shade700),
+                  style: TextStyle(fontSize: 12, color: Colors.grey.shade700),
                 ),
               ],
             ),
@@ -2493,9 +2775,8 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
                 children: [
                   Row(
                     children: [
-                      const Icon(Icons.qr_code_2_rounded,
-                          color: Color(0xFF0284C7)),
-                      const SizedBox(width: 8),
+                      const SmartLockerLogo(size: 32),
+                      const SizedBox(width: 10),
                       Expanded(
                         child: Text(
                           'Tem QR Target • ${locker.id}',
@@ -2522,9 +2803,15 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
+                          const SmartLockerLogo(
+                            size: 28,
+                            showText: true,
+                            lightText: false,
+                          ),
+                          const SizedBox(height: 10),
                           SizedBox(
-                            width: 220,
-                            height: 220,
+                            width: 210,
+                            height: 210,
                             child: QrImageView(
                               data: locker.qrToken.trim(),
                               version: QrVersions.auto,
@@ -2532,7 +2819,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
                               backgroundColor: Colors.white,
                             ),
                           ),
-                          const SizedBox(height: 12),
+                          const SizedBox(height: 10),
                           Text(
                             locker.id,
                             style: const TextStyle(
@@ -2553,11 +2840,11 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
                           ),
                           const SizedBox(height: 4),
                           Text(
-                            'QR Target: ${locker.qrToken}',
+                            'Wi-Fi: ${locker.wifiSsid}',
                             style: const TextStyle(
-                              fontSize: 11,
-                              fontFamily: 'monospace',
-                              color: Colors.blueGrey,
+                              fontSize: 11.5,
+                              fontWeight: FontWeight.w600,
+                              color: Color(0xFF0284C7),
                             ),
                           ),
                         ],
@@ -2808,7 +3095,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
     );
   }
 
-  void _confirmDeleteLocker(LockerUnit locker) {
+ void _confirmDeleteLocker(LockerUnit locker) {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -4301,7 +4588,8 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
                       Icons.developer_board_rounded,
                       color: faultCount > 0 ? Colors.orange : Colors.teal,
                     ),
-                    title: Text('${l.id} • ${l.name} (${l.wifiSsid} • ${l.ipAddress})'),
+                    title: Text(
+                        '${l.id} • ${l.name} (${l.wifiSsid} • ${l.ipAddress})'),
                     subtitle: Text(
                       'Cảm biến DOSON: ${l.dosonSensorLabel} • Số lần ghi nhận lỗi phần cứng: $faultCount',
                       style: const TextStyle(fontSize: 12.5),
@@ -4370,17 +4658,13 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
         foregroundColor: Colors.white,
         title: Row(
           children: [
-            Icon(
-              isTech
-                  ? Icons.engineering_rounded
-                  : Icons.desktop_windows_rounded,
-              color: const Color(0xFF38BDF8),
-            ),
-            const SizedBox(width: 10),
+            const SmartLockerLogo(size: 36),
+            const SizedBox(width: 12),
             Text(
               isTech
                   ? 'SmartLocker Manager • Hardware & Config'
                   : 'SmartLocker Manager • Operations',
+              style: const TextStyle(fontWeight: FontWeight.bold),
             ),
           ],
         ),
