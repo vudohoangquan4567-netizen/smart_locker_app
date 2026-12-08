@@ -1,4 +1,3 @@
-// File cấu hình Firebase tùy chỉnh cho dự án tuthongminh-4c35f
 import 'package:firebase_core/firebase_core.dart' show FirebaseOptions;
 import 'package:flutter/foundation.dart'
     show defaultTargetPlatform, kIsWeb, TargetPlatform;
@@ -25,10 +24,10 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyA-MockApiKeyForSmartLockerProject12345',
-    appId: '1:419280030183:android:mockappid123456789',
+    apiKey: 'AIzaSyAk_wHdeSqyJnHPKJfsW_sQqPzpRxX02Fc',
+    appId: '1:419280030183:android:54dee680aa2685a69e9542',
     messagingSenderId: '419280030183',
     projectId: 'tuthongminh-4c35f',
-    storageBucket: 'tuthongminh-4c35f.appspot.com',
+    storageBucket: 'tuthongminh-4c35f.firebasestorage.app',
   );
 }
