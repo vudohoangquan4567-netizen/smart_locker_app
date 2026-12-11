@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartLocker - Trang chủ tải ứng dụng</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+    body {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 20px;
+      max-width: 480px;
+      width: 100%;
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      color: #38bdf8;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    h1 { font-size: 28px; margin-bottom: 10px; color: #ffffff; }
+    p.desc { color: #94a3b8; font-size: 15px; line-height: 1.6; margin-bottom: 24px; }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      margin-bottom: 12px;
+      transition: 0.2s;
+    }
+    .btn:hover { transform: translateY(-2px); opacity: 0.92; }
+    .btn-win { background: #3b82f6; color: #fff; }
+    .btn-android { background: #10b981; color: #fff; }
+    .btn-ios { background: #475569; color: #fff; }
+    .note {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid #334155;
+      font-size: 13px;
+      color: #94a3b8;
+      text-align: left;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge">Phiên bản chính thức v1.0.0</div>
+    <h1>SL App - SmartLocker</h1>
+    <p class="desc">
+      Hệ thống điều khiển và quản lý tủ khóa thông minh. Chọn phiên bản phù hợp với thiết bị của bạn để tải về cài đặt:
+    </p>
+
+    <a class="btn btn-win" href="https://github.com/vudohoangquan4567-netizen/smart_locker_app/releases/download/v1.0.0/SmartLocker_Windows.zip.zip">
+      💻 Tải cho Windows (PC / Laptop)
+    </a>
+
+    <a class="btn btn-android" href="https://github.com/vudohoangquan4567-netizen/smart_locker_app/releases/download/v1.0.0/app-release.apk">
+      📱 Tải cho Android (.apk)
+    </a>
+
+    <a class="btn btn-ios" href="https://github.com/vudohoangquan4567-netizen/smart_locker_app/releases/download/v1.0.0/SmartLocker.ipa">
+      🍎 Tải cho iOS / iPhone (.ipa)
+    </a>
+
+    <div class="note">
+      <strong>Hướng dẫn cài đặt nhanh:</strong><br/>
+      • <b>Windows:</b> Giải nén file tải về và mở <code>smart_locker_app.exe</code>.<br/>
+      • <b>Android:</b> Mở file <code>app-release.apk</code> và cấp quyền cài đặt.<br/>
+      • <b>iOS:</b> Cài đặt file <code>SmartLocker.ipa</code> qua AltStore hoặc Sideloadly.
+    </div>
+  </div>
+</body>
+</html>
